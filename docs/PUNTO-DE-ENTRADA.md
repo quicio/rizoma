@@ -12,7 +12,7 @@ protocolo: los ordena.
 
 ## Qué es
 
-KNDL es un archivo creativo personal donde convergen escritura, poesía,
+CENIZAS es el sitio público de Kundala: un archivo creativo personal donde convergen escritura, poesía,
 fragmentos, código, música, dispositivos e ideas. Rizoma es la sección de
 exploraciones abiertas: no una tesis, no un blog, no una colección de
 publicaciones. Cada exploración parte de una pregunta y se desplaza; puede
@@ -89,6 +89,7 @@ Reglas:
 | [0013](adr/ADR-0013-vista-lectura-corpus.md) | Vista de lectura del corpus en un panel lateral, sin salir de la exploración. |
 | [0014](adr/ADR-0014-apariciones-en-rizoma.md) | Las obras de KNDL muestran sus apariciones en Rizoma. |
 | [0015](adr/ADR-0015-dominio-cenizas.md) | CENIZAS como host público del archivo; Rizoma apunta el corpus a cenizas. |
+| [0016](adr/ADR-0016-marca-cenizas.md) | CENIZAS es el sitio y Kundala el autor; KNDL 000 queda como alias histórico. |
 
 ## Nueva exploración
 

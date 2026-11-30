@@ -21,7 +21,7 @@
 | `quicio.qzz.io` | 301 → `https://quicio.org` | Redirect Rule |
 | `quicio.org` | sitio de Quicio (`quicio/quicio`) | GitHub Pages |
 
-`cenizas.quicio.org` es el host público del archivo KNDL 000. `kndl.quicio.org`
+`cenizas.quicio.org` es el host público de CENIZAS. `kndl.quicio.org`
 quedó como alias histórico y redirige ahí.
 
 ## DNS de `quicio.org`
@@ -128,7 +128,7 @@ Pages y custom domain propio. `quicio.github.io/quicio/` redirige al apex.
 
 ## Criterio SEO
 
-- `cenizas.quicio.org` es canónico para el archivo KNDL 000.
+- `cenizas.quicio.org` es canónico para CENIZAS.
 - `rizoma.quicio.org` es canónico para Rizoma.
 - `quicio.qzz.io` responde 301, no 200.
 - No mantener dos copias indexables del mismo contenido.

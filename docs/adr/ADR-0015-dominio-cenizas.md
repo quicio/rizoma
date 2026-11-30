@@ -6,6 +6,9 @@ estado: aceptada
 
 # ADR 0015 — CENIZAS como host público
 
+> Actualizado por [ADR 0016](ADR-0016-marca-cenizas.md): CENIZAS es el sitio y
+> Kundala el autor; KNDL 000 queda como alias histórico.
+
 ## Contexto
 
 El archivo KNDL 000 se publicaba en `kndl.quicio.org`. El sitio cambió su

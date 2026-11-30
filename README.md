@@ -1,7 +1,7 @@
 # Rizoma
 
 Sitio independiente de **Rizoma**, la sección de exploraciones abiertas de
-[KNDL 000](https://cenizas.quicio.org). Construido con [Astro](https://astro.build)
+[CENIZAS](https://cenizas.quicio.org). Construido con [Astro](https://astro.build)
 y markdown. kndl000 lee este repo para su índice y enlaza acá.
 
 Sitio: **https://rizoma.quicio.org/**
@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Build independiente con enlaces absolutos al corpus de KNDL:
+Build independiente con enlaces absolutos al corpus de CENIZAS:
 
 ```bash
 RIZOMA_BASE=/ RIZOMA_KNDL_ORIGIN=https://cenizas.quicio.org npm run build
@@ -104,6 +104,6 @@ Configurá las variables del repositorio:
   verifica con `KNDL_ROOT` apuntando a un checkout de kndl000.
 - El taller vive en `taller/` y se inicia con `npm run taller`
   (http://127.0.0.1:4173). Edita `src/content/` y `trabajo/`; `docs/` es
-  read-only. Las obras de KNDL se referencian por URL desde
+  read-only. Las obras de CENIZAS se referencian por URL desde
   `src/data/kndl-materiales.yml`.
 - El CSS es una copia de kndl000. Hay que extraer solo los bloques de Rizoma.
