@@ -1,7 +1,7 @@
 # Rizoma
 
 Sitio independiente de **Rizoma**, la sección de exploraciones abiertas de
-[KNDL 000](https://kndl.quicio.org). Construido con [Astro](https://astro.build)
+[KNDL 000](https://cenizas.quicio.org). Construido con [Astro](https://astro.build)
 y markdown. kndl000 lee este repo para su índice y enlaza acá.
 
 Sitio: **https://rizoma.quicio.org/**
@@ -18,7 +18,7 @@ npm run dev
 Build independiente con enlaces absolutos al corpus de KNDL:
 
 ```bash
-RIZOMA_BASE=/ RIZOMA_KNDL_ORIGIN=https://kndl.quicio.org npm run build
+RIZOMA_BASE=/ RIZOMA_KNDL_ORIGIN=https://cenizas.quicio.org npm run build
 ```
 
 Verificación de enlaces internos:
@@ -31,10 +31,10 @@ npm run links
 
 | Modo | `RIZOMA_BASE` | `RIZOMA_KNDL_ORIGIN` | Uso |
 |---|---|---|---|
-| Dominio propio | `/` | `https://kndl.quicio.org` | `rizoma.quicio.org` |
+| Dominio propio | `/` | `https://cenizas.quicio.org` | `rizoma.quicio.org` |
 
 Los enlaces a poemas, código, dispositivos y vestigios se vuelven absolutos
-hacia `kndl.quicio.org`.
+hacia `cenizas.quicio.org`.
 
 ## Estructura
 
@@ -95,7 +95,7 @@ Configurá las variables del repositorio:
 
 - `RIZOMA_SITE`: origen canónico (por defecto `https://rizoma.quicio.org`).
 - `RIZOMA_BASE`: `/` para `rizoma.quicio.org`; una subruta como `/rizoma` solo si el sitio se sirve bajo un prefijo. kndl ya no copia el build.
-- `RIZOMA_KNDL_ORIGIN`: `https://kndl.quicio.org` para enlazar el corpus.
+- `RIZOMA_KNDL_ORIGIN`: `https://cenizas.quicio.org` para enlazar el corpus.
 - `PUBLIC_GA4_ID`: opcional.
 
 ## Estado

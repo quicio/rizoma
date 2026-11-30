@@ -1,7 +1,7 @@
 const rawBase = import.meta.env.BASE_URL || '/';
 export const BASE = rawBase === '/' ? '/' : `/${rawBase.replace(/^\/+|\/+$/g, '')}`;
 
-export const SITE_URL = (process.env.RIZOMA_SITE || 'https://kndl.quicio.org').replace(/\/$/, '');
+export const SITE_URL = (process.env.RIZOMA_SITE || 'https://rizoma.quicio.org').replace(/\/$/, '');
 
 // Origen de KNDL para el corpus. Vacío: los enlaces quedan root-relative.
 export const KNDL_ORIGIN = (process.env.RIZOMA_KNDL_ORIGIN || '').replace(/\/$/, '');
@@ -35,7 +35,7 @@ export function kndlHref(path: string): string {
 
 /** URL canónica de un recurso de KNDL para la vista de lectura. */
 export function kndlPreviewHref(path: string): string {
-  return new URL(path, KNDL_ORIGIN || 'https://kndl.quicio.org').href;
+  return new URL(path, KNDL_ORIGIN || 'https://cenizas.quicio.org').href;
 }
 
 /** Inicio de KNDL (no de Rizoma). */

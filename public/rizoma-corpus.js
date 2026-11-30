@@ -20,7 +20,7 @@
 
   var cache = new Map();
   var currentTrigger = null;
-  var KNDL_ORIGIN = "https://kndl.quicio.org";
+  var KNDL_ORIGIN = "https://cenizas.quicio.org";
 
   var REMOVE = [
     "script", "style", "noscript", "iframe", "object", "embed", "form",

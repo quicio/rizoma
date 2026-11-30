@@ -88,6 +88,7 @@ Reglas:
 | [0012](adr/ADR-0012-kndl-indice-rizoma.md) | kndl deja de embeber Rizoma: índice generado desde el repo y enlaces al sitio. |
 | [0013](adr/ADR-0013-vista-lectura-corpus.md) | Vista de lectura del corpus en un panel lateral, sin salir de la exploración. |
 | [0014](adr/ADR-0014-apariciones-en-rizoma.md) | Las obras de KNDL muestran sus apariciones en Rizoma. |
+| [0015](adr/ADR-0015-dominio-cenizas.md) | CENIZAS como host público del archivo; Rizoma apunta el corpus a cenizas. |
 
 ## Nueva exploración
 

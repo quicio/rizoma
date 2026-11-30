@@ -13,7 +13,7 @@ const { items = [], only, compact = false } = Astro.props;
 const shown = only ? items.filter((item) => only.includes(item.url)) : items;
 
 function previewUrl(path: string): string {
-  return new URL(path, KNDL_ORIGIN || 'https://kndl.quicio.org').href;
+  return new URL(path, KNDL_ORIGIN || 'https://cenizas.quicio.org').href;
 }
 ---
 

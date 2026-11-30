@@ -4,34 +4,40 @@
 
 | Zona | Rol |
 |---|---|
-| `quicio.org` | Dominio canónico nuevo |
+| `quicio.org` | Dominio canónico |
 | `quicio.qzz.io` | Dominio histórico; se conserva con redirects 301 |
 
 ## Mapa
 
 | Host | Destino | Tipo |
 |---|---|---|
-| `kndl.quicio.org` | GitHub Pages `hugomoraga/kndl000` | CNAME DNS only |
-| `rizoma.quicio.org` | GitHub Pages `quicio/rizoma` | CNAME DNS only |
+| `cenizas.quicio.org` | GitHub Pages `hugomoraga/kndl000` | custom domain DNS only |
+| `kndl.quicio.org` | 301 → `https://cenizas.quicio.org` | Redirect Rule |
+| `rizoma.quicio.org` | GitHub Pages `quicio/rizoma` | custom domain DNS only |
 | `semina.quicio.org` | Cloudflare Pages/Workers de Semina | custom domain proxied |
-| `kndl.quicio.qzz.io` | 301 → `https://kndl.quicio.org` | Redirect Rule |
+| `kndl.quicio.qzz.io` | 301 → `https://cenizas.quicio.org` | Redirect Rule |
 | `rizoma.quicio.qzz.io` | 301 → `https://rizoma.quicio.org` | Redirect Rule |
 | `semina.quicio.qzz.io` | 301 → `https://semina.quicio.org` | Redirect Rule |
 | `quicio.qzz.io` | 301 → `https://quicio.org` | Redirect Rule |
 | `quicio.org` | sitio de Quicio (`quicio/quicio`) | GitHub Pages |
+
+`cenizas.quicio.org` es el host público del archivo KNDL 000. `kndl.quicio.org`
+quedó como alias histórico y redirige ahí.
 
 ## DNS de `quicio.org`
 
 En Cloudflare, **DNS only** (gris, sin proxy):
 
 ```text
-CNAME kndl    hugomoraga.github.io
-CNAME rizoma  quicio.github.io
-A     @       185.199.108.153
-A     @       185.199.109.153
-A     @       185.199.110.153
-A     @       185.199.111.153
+CNAME cenizas  hugomoraga.github.io
+CNAME rizoma   quicio.github.io
+A     @        185.199.108.153
+A     @        185.199.109.153
+A     @        185.199.110.153
+A     @        185.199.111.153
 ```
+
+`kndl` no va a GitHub Pages: es un host proxied con Redirect Rule a `cenizas`.
 
 `semina` no va a GitHub Pages: es una app Next.js/OpenNext detrás de
 Cloudflare. Se agrega como custom domain en el proyecto de Cloudflare que sirve
@@ -51,31 +57,34 @@ A semina  192.0.2.1  Proxied
 Después, en **Rules → Redirect Rules**, una regla por host:
 
 - Si el hostname es `kndl.quicio.qzz.io`
-- Redirigir a `concat("https://kndl.quicio.org", http.request.uri.path)`
+- Redirigir a `concat("https://cenizas.quicio.org", http.request.uri.path)`
 - Estado `301`
 - Preservar query string
 
 Repetir para `rizoma` y `semina`. Para el apex `quicio.qzz.io`, redirigir a
 `https://quicio.org/` o al hub que se defina.
 
-No uses un CNAME de `kndl.quicio.qzz.io` a `kndl.quicio.org` con proxy: el Host
-header sigue siendo el viejo y GitHub Pages puede devolver 404. El redirect
+`kndl.quicio.org` también necesita su propia Redirect Rule a `cenizas` para no
+encadenar dos 301.
+
+No uses un CNAME de `kndl.quicio.qzz.io` a `cenizas.quicio.org` con proxy: el
+Host header sigue siendo el viejo y GitHub Pages puede devolver 404. El redirect
 explícito conserva el path y no depende del host de origen.
 
 ## Orden de activación
 
-1. Crear los CNAME de `kndl` y `rizoma` en `quicio.org`.
+1. Crear los CNAME de `cenizas` y `rizoma` en `quicio.org`.
 2. Verificar propagación:
    ```bash
-   dig +short kndl.quicio.org
+   dig +short cenizas.quicio.org
    dig +short rizoma.quicio.org
    ```
 3. Configurar el custom domain en GitHub Pages y esperar el certificado.
 4. Verificar HTTPS en los dominios nuevos.
-5. Activar los Redirect Rules de `quicio.qzz.io`.
+5. Activar las Redirect Rules de `kndl.quicio.org` y `quicio.qzz.io`.
 6. Verificar que un path viejo redirija bien:
    ```bash
-   curl -I https://kndl.quicio.qzz.io/rizoma/archivo/
+   curl -IL https://kndl.quicio.org/
    curl -IL https://kndl.quicio.qzz.io/rizoma/archivo/
    ```
 
@@ -84,11 +93,11 @@ sitio viejo deja de responder.
 
 ## GitHub Pages
 
-Un repo solo puede tener un custom domain. Por eso el dominio viejo no se
-configura como segundo custom domain: se resuelve con redirects en Cloudflare.
+Un repo solo puede tener un custom domain. Por eso los dominios viejos no se
+configuran como segundo custom domain: se resuelven con redirects en Cloudflare.
 
 ```bash
-gh api -X PUT repos/hugomoraga/kndl000/pages -f cname=kndl.quicio.org
+gh api -X PUT repos/hugomoraga/kndl000/pages -f cname=cenizas.quicio.org
 gh api -X PUT repos/quicio/rizoma/pages -f cname=rizoma.quicio.org
 gh api -X PUT repos/quicio/quicio/pages -f cname=quicio.org
 ```
@@ -106,10 +115,11 @@ gh api -X PUT repos/quicio/rizoma/pages -F https_enforced=true
 Vive el sitio de Quicio desde el repo `quicio/quicio`, con A/AAAA de GitHub
 Pages y custom domain propio. `quicio.github.io/quicio/` redirige al apex.
 
-## Estado 2026-11-25
+## Estado 2026-11-30
 
-- `quicio.org`, `kndl.quicio.org`, `rizoma.quicio.org` y `semina.quicio.org`
+- `quicio.org`, `cenizas.quicio.org`, `rizoma.quicio.org` y `semina.quicio.org`
   están publicados con HTTPS.
+- `kndl.quicio.org` responde 301 a `cenizas.quicio.org`.
 - `quicio.qzz.io`, `kndl.quicio.qzz.io`, `rizoma.quicio.qzz.io` y
   `semina.quicio.qzz.io` responden 301 a sus destinos en `quicio.org`.
 - Los redirects viven en el entrypoint de la fase
@@ -118,9 +128,10 @@ Pages y custom domain propio. `quicio.github.io/quicio/` redirige al apex.
 
 ## Criterio SEO
 
-- `quicio.org` es canónico.
+- `cenizas.quicio.org` es canónico para el archivo KNDL 000.
+- `rizoma.quicio.org` es canónico para Rizoma.
 - `quicio.qzz.io` responde 301, no 200.
 - No mantener dos copias indexables del mismo contenido.
-- Rizoma canónico es `rizoma.quicio.org`.
 - kndl publica un índice en `/rizoma/` y enlaza; no copia el sitio.
-- Las URLs viejas de `kndl.quicio.org/rizoma/<slug>/` redirigen a Rizoma.
+- Las URLs viejas de `cenizas.quicio.org/rizoma/<slug>/` redirigen a Rizoma
+  con `meta refresh`; si se quiere SEO estricto, pasarlas a 301 en Cloudflare.

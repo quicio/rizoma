@@ -33,7 +33,7 @@ jobs:
         env:
           RIZOMA_SITE: ${{ vars.RIZOMA_SITE || 'https://rizoma.quicio.org' }}
           RIZOMA_BASE: ${{ vars.RIZOMA_BASE || '/' }}
-          RIZOMA_KNDL_ORIGIN: ${{ vars.RIZOMA_KNDL_ORIGIN || 'https://kndl.quicio.org' }}
+          RIZOMA_KNDL_ORIGIN: ${{ vars.RIZOMA_KNDL_ORIGIN || 'https://cenizas.quicio.org' }}
           PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
         run: npm run build
 
